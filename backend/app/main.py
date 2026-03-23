@@ -15,6 +15,9 @@ app = FastAPI(
     version="1.0.0",
 )
 
+# NOTE: allow_origins=["*"] is intentional for development/education use.
+# In production, replace with your frontend domain(s), e.g.:
+#   allow_origins=["https://your-frontend.example.com"]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
