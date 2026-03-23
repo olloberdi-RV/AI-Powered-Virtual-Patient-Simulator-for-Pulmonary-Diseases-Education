@@ -8,52 +8,39 @@ export type DiseaseType =
 
 export type DifficultyLevel = 'boshlangich' | 'orta' | 'yuqori'
 
+/** Vital signs — backend returns Uzbek keys */
 export interface VitalSigns {
-  temperature?: number
-  blood_pressure?: string
-  heart_rate?: number
-  respiratory_rate?: number
-  spo2?: number
+  tana_harorati?: string
+  arterial_bosim?: string
+  yurak_urishi?: string
+  nafas_soni?: string
+  spo2?: string
   [key: string]: unknown
 }
 
+/** Physical exam — backend returns Uzbek keys */
 export interface PhysicalExam {
-  auscultation?: string
-  percussion?: string
-  inspection?: string
-  palpation?: string
+  auskultatsiya?: string
+  perkussiya?: string
+  umumiy_holat?: string
   [key: string]: unknown
 }
 
+/** Lab results — backend returns Uzbek keys */
 export interface LabResults {
-  cbc?: {
-    wbc?: number
-    rbc?: number
-    hemoglobin?: number
-    hematocrit?: number
-    platelets?: number
-    [key: string]: unknown
-  }
-  crp?: number
-  esr?: number
-  abg?: {
-    ph?: number
-    pao2?: number
-    paco2?: number
-    hco3?: number
-    sao2?: number
-    [key: string]: unknown
-  }
-  sputum?: string
+  uqt?: string
+  crp?: string
+  esr?: string
+  abg?: string
+  balgam_tahlili?: string
   [key: string]: unknown
 }
 
+/** Spirometry — values are strings like "68% (me'yordan past)" */
 export interface Spirometry {
-  fev1?: number
-  fvc?: number
-  fev1_fvc_ratio?: number
-  fev1_percent_predicted?: number
-  fvc_percent_predicted?: number
+  fev1?: string
+  fvc?: string
+  fev1_fvc?: string
   interpretation?: string
   [key: string]: unknown
 }

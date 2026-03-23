@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react'
 import type { ChatMessage } from '@/types'
 
 interface ChatPanelProps {
-  patientId: string
   messages: ChatMessage[]
   onSend: (message: string) => Promise<void>
   loading: boolean

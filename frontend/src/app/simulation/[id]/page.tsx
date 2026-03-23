@@ -172,7 +172,6 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
 
           <div className="flex-1 overflow-hidden">
             <ChatPanel
-              patientId={patientId}
               messages={messages}
               onSend={handleSend}
               loading={chatLoading}
