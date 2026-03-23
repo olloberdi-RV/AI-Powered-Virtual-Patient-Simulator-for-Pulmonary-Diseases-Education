@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
@@ -15,13 +16,18 @@ app = FastAPI(
     version="1.0.0",
 )
 
-# NOTE: allow_origins=["*"] is intentional for development/education use.
-# In production, replace with your frontend domain(s), e.g.:
-#   allow_origins=["https://your-frontend.example.com"]
+# Allow origins: defaults to "*" for local development.
+# In production set ALLOWED_ORIGINS env var to a comma-separated list of domains,
+# e.g. ALLOWED_ORIGINS=https://your-frontend.example.com
+_raw_origins = os.getenv("ALLOWED_ORIGINS", "*")
+allow_origins: list[str] = (
+    ["*"] if _raw_origins == "*" else [o.strip() for o in _raw_origins.split(",")]
+)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=allow_origins,
+    allow_credentials=_raw_origins != "*",
     allow_methods=["*"],
     allow_headers=["*"],
 )
