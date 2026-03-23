@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { use, useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { getPatient, sendChatMessage } from '@/lib/api'
@@ -12,9 +12,9 @@ import DiagnosisForm from './components/DiagnosisForm'
 
 type RightTab = 'examination' | 'diagnosis'
 
-export default function SimulationPage({ params }: { params: { id: string } }) {
+export default function SimulationPage({ params }: { params: Promise<{ id: string }> }) {
   const router = useRouter()
-  const patientId = params.id
+  const { id: patientId } = use(params)
 
   const [patient, setPatient] = useState<Patient | null>(null)
   const [loadingPatient, setLoadingPatient] = useState(true)
