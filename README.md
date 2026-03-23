@@ -1,0 +1,2 @@
+# AI-Powered-Virtual-Patient-Simulator-for-Pulmonary-Diseases-Education
+Create an AI-based web application that simulates virtual patients with pulmonary (lung) diseases for medical education purposes. The system should allow medical students to interact with a virtual patient, collect clinical data, and make diagnostic decisions. The AI must also evaluate the student's diagnosis based on modern clinical guidelines .
